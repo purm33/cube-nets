@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정육면체 전개도 11가지</title>
+<meta name="claude:search" content="정육면체 전개도 11가지를 익히는 초등 수학 수업용 웹앱입니다. 전개도를 3D로 접어 보는 도감, 여섯 칸을 골라 11개를 모두 찾는 수집 활동, 전개도인지 아닌지 맞히는 O/X 퀴즈가 있습니다. 활동지처럼 마주 보는 면을 같은 색으로 칠하고, 만나는 모서리를 짝지어 칠한 뒤 접어서 확인할 수 있습니다. 크레파스 색감의 밝은 교실용 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1b1916);--card:light-dark(#ffffff,#26231f);--ink:light-dark(#1f1d1a,#f2ece1);--soft:light-dark(#6b645a,#b9b0a2);--line:light-dark(#e7dcc8,#3a352e);--blue:#2f6fd6;--orange:#f08a24;--green:#2ea24f;--red:#e0344b;--paper:light-dark(#fff4dc,#f3e6c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.chip{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+p{margin:6px 0}
+button{font-size:18px;min-height:44px;border:0;border-radius:14px;padding:8px 16px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line),inset 0 0 0 2px var(--line)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button.go{background:var(--blue);color:#fff;box-shadow:0 3px 0 #1d4a9a}
+button.warm{background:var(--orange);color:#fff;box-shadow:0 3px 0 #b85f0c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:18px 16px 0}
+header .in{max-width:1240px;margin:auto}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+header p{margin:6px 0 14px;font-size:17px;opacity:.95}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;background:#ffffff26;color:#fff;box-shadow:none;border-radius:14px 14px 0 0;padding:10px 16px}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="in">
+  <h1>정육면체 전개도 11가지</h1>
+  <p>돌리거나 뒤집어서 겹쳐지는 모양은 하나로 세면, 정육면체 전개도는 모두 <b>11가지</b>예요.</p>
+  <nav id="tabs">
+    <button data-v="book">📖 접어 보기</button>
+    <button data-v="collect">🧩 11개 모으기</button>
+    <button data-v="quiz">⭕❌ 전개도일까?</button>
+    <button data-v="faces">🎨 마주 보는 면</button>
+    <button data-v="edges">✏️ 만나는 모서리</button>
+  </nav>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+.view{display:none}.view.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 2px 0 var(--line),inset 0 0 0 2px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.muted{color:var(--soft);font-size:15px}
+.msg{min-height:30px;font-family:Jua,sans-serif;font-size:21px;margin:8px 0}
+.msg.ok{color:var(--green)}.msg.no{color:var(--red)}
+/* 3D viewer */
+.stage{position:relative;height:310px;perspective:820px;border-radius:18px;background:radial-gradient(circle at 50% 40%,light-dark(#eaf2ff,#24324a),light-dark(#cfe0fb,#18202e));overflow:hidden;touch-action:none;cursor:grab}
+@media(max-width:600px){.stage{height:260px}}
+.scene{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:0;top:0;transform-style:preserve-3d;border:2px solid #0000004d;border-radius:2px}
+.face .sh{position:absolute;inset:-2px;background:#000;opacity:0;pointer-events:none}
+.eb{position:absolute;pointer-events:none}
+.eb.e0{right:0;top:0;bottom:0;width:18%}.eb.e1{left:0;top:0;bottom:0;width:18%}
+.eb.e2{left:0;right:0;bottom:0;height:18%}.eb.e3{left:0;right:0;top:0;height:18%}
+.stage .tip{position:absolute;left:12px;bottom:8px;margin:0;font-size:14px;color:light-dark(#3c5b8f,#a9c0e8)}
+.vctl{display:flex;gap:10px;align-items:center;margin-top:10px}
+.vctl input{flex:1;accent-color:var(--orange);height:32px}
+.vctl .pct{width:3.2em;text-align:right;font-family:Jua,sans-serif}
+.empty3d{display:grid;place-items:center;height:100%;text-align:center;padding:20px;color:light-dark(#3c5b8f,#a9c0e8)}
+/* nets */
+svg.net{display:block;width:100%;height:auto}
+svg .f{fill:var(--paper)}
+svg .fold{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;opacity:.55}
+svg .bd{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+svg .hit{stroke:transparent;stroke-width:20;cursor:pointer;stroke-linecap:round}
+svg .tap{cursor:pointer}
+svg .wrong{stroke:var(--red);stroke-width:5}
+svg .sel{stroke:#ff2d87;stroke-width:8;animation:blink .7s infinite alternate}
+svg .flash{stroke:#ffcc00;stroke-width:9;animation:blink .35s 6 alternate}
+@keyframes blink{to{opacity:.35}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<main>
+
+<!-- 접어 보기 -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.card{display:grid;gap:4px;padding:10px;border-radius:16px;text-align:center;align-content:start}
+.card b{font-size:20px}.card span{font-size:14px;color:var(--soft);font-family:"Gowun Dodum",sans-serif}
+.card[aria-pressed=true]{box-shadow:0 0 0 3px var(--orange);background:light-dark(#fff1e0,#3a2c1c)}
+.card svg{max-height:84px}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.groups span{background:var(--card);border-radius:999px;padding:4px 12px;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}
+</style>
+<section class="view" id="v-book">
+  <div class="two">
+    <div class="panel">
+      <h2 id="bk-title">1번 전개도</h2>
+      <div id="bk-view"></div>
+      <div class="row tg" id="bk-tg">
+        <button data-c="plain" aria-pressed="true">종이</button>
+        <button data-c="face" aria-pressed="false">마주 보는 면 색</button>
+        <button data-c="edge" aria-pressed="false">만나는 모서리 색</button>
+      </div>
+      <p class="muted">점선은 접는 선이에요. 화면을 끌면 정육면체를 돌려 볼 수 있어요.</p>
+    </div>
+    <div>
+      <p>번호를 눌러 전개도를 골라 보세요. 번호는 활동지 번호와 같아요.</p>
+      <div class="cards" id="bk-cards"></div>
+      <div class="groups"><span>1-4-1형 6개 (1~6번)</span><span>2-3-1형 3개 (7, 8, 10번)</span><span>3-3형 1개 (9번)</span><span>2-2-2형 1개 (11번)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11개 모으기 -->
+<style>
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:380px;margin:10px 0;touch-action:manipulation}
+.grid6 button{aspect-ratio:1;min-height:0;padding:0;border-radius:8px;background:light-dark(#f4efe4,#302c26);box-shadow:inset 0 0 0 1px var(--line)}
+.grid6 button.on{background:var(--orange);box-shadow:inset 0 0 0 2px #0003}
+.found{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
+.slot{border-radius:12px;padding:6px;text-align:center;background:light-dark(#f4efe4,#302c26);font-family:Jua,sans-serif;font-size:15px;min-height:78px;display:grid;align-content:center}
+.slot.got{background:var(--card);box-shadow:inset 0 0 0 2px var(--green)}
+.slot .q{font-size:28px;color:var(--soft)}
+.slot.new{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.15)}}
+.bar{height:14px;border-radius:9px;background:light-dark(#efe6d4,#302c26);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+</style>
+<section class="view" id="v-collect">
+  <div class="two">
+    <div class="panel">
+      <h2>여섯 칸으로 전개도 만들기</h2>
+      <p>칸을 눌러 6칸을 색칠하고 <b>확인</b>을 누르세요. 서로 다른 전개도 11개를 모두 찾아보세요!</p>
+      <div class="grid6" id="cl-grid"></div>
+      <div class="row"><button class="go" id="cl-check">확인</button><button id="cl-clear">다시 그리기</button></div>
+      <div class="msg" id="cl-msg"></div>
+    </div>
+    <div class="panel">
+      <div id="cl-view"></div>
+      <div class="row" style="justify-content:space-between;margin-bottom:0"><h3 style="margin:0;font-size:22px">찾은 전개도 <span id="cl-count">0</span> / 11</h3><button id="cl-reset" class="muted" style="font-size:15px">처음부터</button></div>
+      <div class="bar"><i id="cl-bar" style="width:0"></i></div>
+      <div class="found" id="cl-found"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 퀴즈 -->
+<style>
+.qshape{max-width:340px;margin:12px auto}.qshape svg{max-height:300px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{font-size:22px;min-height:64px}
+.score{font-family:Jua,sans-serif;font-size:56px;line-height:1;color:var(--orange);margin:10px 0}
+</style>
+<section class="view" id="v-quiz">
+  <div class="two">
+    <div class="panel" id="qz-main">
+      <div class="row" style="justify-content:space-between;margin-top:0"><h2 style="margin:0">전개도일까, 아닐까?</h2><span class="muted" id="qz-prog"></span></div>
+      <div class="qshape" id="qz-shape"></div>
+      <div class="ans" id="qz-ans"><button class="go" data-a="1">⭕ 전개도예요</button><button class="warm" data-a="0">❌ 아니에요</button></div>
+      <div class="msg" id="qz-msg"></div>
+      <div class="row"><button id="qz-next" class="go" hidden>다음 문제 ▶</button></div>
+    </div>
+    <div class="panel">
+      <div id="qz-view"></div>
+      <p class="muted">답을 고르면 실제로 접어서 보여 줘요. 빨간 면은 서로 겹치는 면이에요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 마주 보는 면 -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{min-width:48px;font-size:18px;padding:6px 10px}
+.chip.done{background:light-dark(#e3f5e8,#1f3a27);box-shadow:inset 0 0 0 2px var(--green)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{width:52px;height:52px;border-radius:50%;padding:0}
+.pal button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}
+.work{max-width:420px;margin:10px auto}
+</style>
+<section class="view" id="v-faces">
+  <div class="two">
+    <div class="panel">
+      <h2>서로 마주 보는 면끼리 같은 색 칠하기</h2>
+      <p class="muted">활동지 1번 활동이에요. 접었을 때 마주 보는 두 면을 같은 색으로, 세 쌍을 서로 다른 색으로 칠해요.</p>
+      <div class="chips" id="fc-chips"></div>
+      <div class="pal" id="fc-pal"></div>
+      <div class="work" id="fc-net"></div>
+      <div class="row"><button class="go" id="fc-check">확인</button><button id="fc-clear">지우기</button><button id="fc-tip">힌트</button></div>
+      <div class="msg" id="fc-msg"></div>
+    </div>
+    <div class="panel">
+      <div id="fc-view"></div>
+      <p class="muted">맞히면 내가 칠한 색 그대로 접어서 보여 줘요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 만나는 모서리 -->
+<section class="view" id="v-edges">
+  <div class="two">
+    <div class="panel">
+      <h2>접었을 때 만나는 모서리 짝 찾기</h2>
+      <p class="muted">활동지 2번 활동이에요. 바깥 모서리 하나를 누르고, 접었을 때 그 모서리와 만나는 모서리를 누르세요. 짝은 모두 7쌍이에요.</p>
+      <div class="chips" id="eg-chips"></div>
+      <div class="work" id="eg-net"></div>
+      <div class="row"><b id="eg-count" style="font-family:Jua,sans-serif;font-size:20px">찾은 짝 0 / 7</b><button id="eg-tip">힌트</button><button id="eg-clear">다시</button></div>
+      <div class="msg" id="eg-msg"></div>
+    </div>
+    <div class="panel">
+      <div id="eg-view"></div>
+      <p class="muted">7쌍을 다 찾으면 같은 색 모서리끼리 딱 맞게 접히는 모습을 보여 줘요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------- 전개도 계산 ---------- */
+const NETS=[
+ [[2,0],[0,1],[1,1],[2,1],[3,1],[2,2]],
+ [[1,0],[0,1],[1,1],[2,1],[3,1],[2,2]],
+ [[0,0],[0,1],[1,1],[2,1],[3,1],[2,2]],
+ [[0,0],[0,1],[1,1],[2,1],[3,1],[0,2]],
+ [[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+ [[3,0],[0,1],[1,1],[2,1],[3,1],[2,2]],
+ [[1,0],[1,1],[0,2],[1,2],[2,2],[0,3]],
+ [[2,0],[1,1],[2,1],[3,1],[0,2],[1,2]],
+ [[2,0],[3,0],[4,0],[0,1],[1,1],[2,1]],
+ [[2,0],[3,0],[0,1],[1,1],[2,1],[0,2]],
+ [[2,0],[3,0],[1,1],[2,1],[0,2],[1,2]]
+];
+const TYPE=['1-4-1형','1-4-1형','1-4-1형','1-4-1형','1-4-1형','1-4-1형','2-3-1형','2-3-1형','3-3형','2-3-1형','2-2-2형'];
+const DIR=[[1,0],[-1,0],[0,1],[0,-1]];
+const T8=[(x,y)=>[x,y],(x,y)=>[-x,y],(x,y)=>[x,-y],(x,y)=>[-x,-y],(x,y)=>[y,x],(x,y)=>[-y,x],(x,y)=>[y,-x],(x,y)=>[-y,-x]];
+const neg=a=>a.map(x=>-x||0), vk=a=>a.join(',');
+function norm(cs){const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(c=>[c[0]-mx,c[1]-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0])}
+const cstr=cs=>cs.map(c=>c.join(',')).join(' ');
+function canon(cs){let b=null;for(const f of T8){const s=cstr(norm(cs.map(c=>f(c[0],c[1]))));if(b===null||s<b)b=s}return b}
+function orient(cs,k){return norm(cs.map(c=>T8[k](c[0],c[1])))}
+function fold(cs){
+  const id=new Map(cs.map((c,i)=>[c[0]+','+c[1],i]));
+  const nb=cs.map(c=>DIR.map(d=>{const k=(c[0]+d[0])+','+(c[1]+d[1]);return id.has(k)?id.get(k):-1}));
+  let root=0;nb.forEach((r,i)=>{if(r.filter(j=>j>=0).length>nb[root].filter(j=>j>=0).length)root=i});
+  const F=cs.map(()=>null),par=cs.map(()=>-1),pd=cs.map(()=>-1),order=[root];
+  F[root]={n:[0,0,-1],u:[1,0,0],v:[0,1,0]};
+  for(let q=0;q<order.length;q++){const i=order[q],{n,u,v}=F[i];
+    nb[i].forEach((j,d)=>{if(j<0||F[j])return;
+      F[j]=d===0?{n:u,u:neg(n),v}:d===1?{n:neg(u),u:n,v}:d===2?{n:v,u,v:neg(n)}:{n:neg(v),u,v:n};
+      par[j]=i;pd[j]=d;order.push(j)})}
+  const conn=order.length===cs.length;
+  const bad=[];if(conn){const seen={};F.forEach((f,i)=>{const k=vk(f.n);(seen[k]=seen[k]||[]).push(i)});Object.values(seen).forEach(g=>{if(g.length>1)bad.push(...g)})}
+  return {ok:conn&&cs.length===6&&!bad.length,conn,F,par,pd,root,nb,order,bad};
+}
+function opposite(R,i){const t=vk(neg(R.F[i].n));return R.F.findIndex(f=>vk(f.n)===t)}
+function edgePairs(cs,R){
+  const list=[],map={};
+  cs.forEach((c,i)=>DIR.forEach((d,k)=>{if(R.nb[i][k]>=0)return;const f=R.F[i];const w=[f.u,neg(f.u),f.v,neg(f.v)][k];
+    const e={i,k,key:[vk(f.n),vk(w)].sort().join('|')};list.push(e);(map[e.key]=map[e.key]||[]).push(e)}));
+  list.forEach(e=>e.mate=map[e.key].find(o=>o!==e));
+  return list;
+}
+function allHex(){let cur=new Map([['0,0',[[0,0]]]]);
+  for(let n=1;n<6;n++){const nx=new Map();
+    for(const cs of cur.values())for(const c of cs)for(const d of DIR){const p=[c[0]+d[0],c[1]+d[1]];
+      if(cs.some(q=>q[0]===p[0]&&q[1]===p[1]))continue;const ns=[...cs,p],k=canon(ns);if(!nx.has(k))nx.set(k,norm(ns))}
+    cur=nx}
+  return [...cur.values()];
+}
+const NETKEY=NETS.map(canon);
+const netIndex=cs=>NETKEY.indexOf(canon(cs));
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const FACE3=['#f08a24','#2f6fd6','#2ea24f'];
+const EDGE7=['#2ea24f','#f08a24','#2f6fd6','#9b4dca','#8b4a1c','#4cc3ea','#e8467f'];
+const PAPER='#fff4dc',RED='#e0344b';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 2D 전개도 그림 */
+function netSVG(cs,o={}){
+  const s=o.s||40,p=o.p??10,mx=Math.max(...cs.map(c=>c[0])),my=Math.max(...cs.map(c=>c[1]));
+  const W=(mx+1)*s+2*p,H=(my+1)*s+2*p,has=new Set(cs.map(c=>c+''));
+  const X=c=>c[0]*s+p,Y=c=>c[1]*s+p;
+  let r='',l='',b='',h='';
+  cs.forEach((c,i)=>{
+    const x=X(c),y=Y(c),fill=o.fill&&o.fill(i);
+    r+=`<rect class="f ${o.tap?'tap':''} ${o.fcls?o.fcls(i):''}" data-f="${i}" x="${x}" y="${y}" width="${s}" height="${s}"${fill?` style="fill:${fill}"`:''}/>`;
+    DIR.forEach((d,k)=>{
+      const seg=[[x+s,y,x+s,y+s],[x,y,x,y+s],[x,y+s,x+s,y+s],[x,y,x+s,y]][k];
+      const L=`x1="${seg[0]}" y1="${seg[1]}" x2="${seg[2]}" y2="${seg[3]}"`;
+      if(has.has([c[0]+d[0],c[1]+d[1]]+'')){if(k===0||k===2)l+=`<line class="fold" ${L}/>`;return}
+      const col=o.edge&&o.edge(i,k),cl=o.ecls?o.ecls(i,k):'';
+      b+=`<line class="bd ${cl}" ${L}${col?` style="stroke:${col};stroke-width:7"`:''}/>`;
+      if(o.hit)h+=`<line class="hit" data-e="${i}-${k}" ${L}/>`;
+    });
+  });
+  return `<svg class="net" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||'전개도'}">${r}${l}${b}${h}</svg>`;
+}
+
+/* 3D 접기 뷰어 */
+function Viewer(host){
+  host.innerHTML=`<div class="stage"><div class="scene"></div><p class="tip">끌어서 돌려 보기</p></div>
+  <div class="vctl"><button class="go pl">▶ 접기</button><input type="range" min="0" max="100" value="0" aria-label="접은 정도"><span class="pct">0%</span></div>`;
+  const stage=host.querySelector('.stage'),scene=host.querySelector('.scene'),btn=host.querySelector('.pl'),rng=host.querySelector('input'),pct=host.querySelector('.pct');
+  const L=[-.45,-.55,.7];
+  let R=null,els=[],S=56,t=0,ncx=0,ncy=0,ux=0,uz=0,anim=null,cells=null;
+  function set(v){t=v;rng.value=Math.round(v*100);pct.textContent=Math.round(v*100)+'%';btn.textContent=v>.5?'◀ 펼치기':'▶ 접기';
+    if(!R)return;
+    R.order.forEach(j=>{const el=els[j],f=R.F[j];
+      const dot=f.n[0]*L[0]+f.n[1]*L[1]+f.n[2]*L[2];
+      el.firstChild.style.opacity=(v*.32*(1-dot)/2).toFixed(3);
+      if(j===R.root)return;
+      const a=90*v,d=R.pd[j];
+      el.style.transform=d===0?`rotateY(${-a}deg)`:d===1?`rotateY(${a}deg)`:d===2?`rotateX(${a}deg)`:`rotateX(${-a}deg)`});
+    const cx=ncx+(S/2-ncx)*v,cy=ncy+(S/2-ncy)*v,rx=Math.max(0,Math.min(85,20+40*v+ux)),rz=-30*v+uz;
+    scene.style.transform=`rotateX(${rx}deg) rotateZ(${rz}deg) translate3d(${-cx}px,${-cy}px,${-S/2*v}px)`;
+  }
+  function load(cs,o={}){
+    cancelAnimationFrame(anim);cells=cs;
+    if(!cs){R=null;scene.innerHTML='';stage.querySelector('.empty3d')?.remove();
+      const e=document.createElement('div');e.className='empty3d';e.textContent=o.empty||'전개도를 고르면 여기에서 접어 볼 수 있어요.';stage.append(e);set(0);return}
+    stage.querySelector('.empty3d')?.remove();
+    R=fold(cs);const mx=Math.max(...cs.map(c=>c[0])),my=Math.max(...cs.map(c=>c[1]));
+    const Wd=stage.clientWidth||320,Hd=stage.clientHeight||300;
+    S=Math.round(Math.max(30,Math.min(84,(Wd-30)/(mx+1.2),(Hd-30)/(my+1.1))));
+    const rc=cs[R.root];ncx=((mx+1)/2-rc[0])*S;ncy=((my+1)/2-rc[1])*S;
+    scene.innerHTML='';els=[];
+    R.order.forEach(j=>{const f=document.createElement('div');f.className='face';
+      f.style.width=f.style.height=S+'px';f.style.background=(o.face&&o.face(j))||PAPER;
+      const sh=document.createElement('i');sh.className='sh';f.append(sh);
+      for(let k=0;k<4;k++){const c=o.edge&&o.edge(j,k);if(c){const e=document.createElement('i');e.className='eb e'+k;e.style.background=c;f.append(e)}}
+      if(j===R.root)scene.append(f);else{const d=R.pd[j];
+        Object.assign(f.style,[{left:S+'px',transformOrigin:'0 50%'},{left:-S+'px',transformOrigin:'100% 50%'},{top:S+'px',transformOrigin:'50% 0'},{top:-S+'px',transformOrigin:'50% 100%'}][d]);
+        els[R.par[j]].append(f)}
+      els[j]=f});
+    ux=0;uz=0;set(o.t||0);if(o.play)setTimeout(()=>play(1),250);
+  }
+  function play(to){cancelAnimationFrame(anim);if(!R)return;const from=t;to=to??(t>.5?0:1);const st=performance.now(),dur=1500*Math.abs(to-from)+1;
+    const step=n=>{const k=Math.min(1,(n-st)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;set(from+(to-from)*e);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+  btn.onclick=()=>play();
+  rng.oninput=()=>{cancelAnimationFrame(anim);set(rng.value/100)};
+  let drag=null;
+  stage.onpointerdown=e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'};
+  stage.onpointermove=e=>{if(!drag)return;uz+=(e.clientX-drag[0])*.5;ux-=(e.clientY-drag[1])*.4;drag=[e.clientX,e.clientY];set(t)};
+  stage.onpointerup=stage.onpointercancel=()=>{drag=null;stage.style.cursor=''};
+  addEventListener('resize',()=>{if(cells&&host.offsetParent){const keep=t;const o=last;load(cells,{...o,play:false,t:keep})}});
+  let last={};const api={load:(cs,o={})=>{last=o;load(cs,o)},play};
+  return api;
+}
+const faceColors=(cs,R)=>{const col=[];let c=0;R.order.forEach(i=>{if(col[i]!=null)return;const j=opposite(R,i);col[i]=col[j]=FACE3[c++]});return i=>col[i]};
+const edgeColors=(cs,R)=>{const E=edgePairs(cs,R),col={};let c=0;E.forEach(e=>{if(col[e.i+'-'+e.k])return;col[e.i+'-'+e.k]=col[e.mate.i+'-'+e.mate.k]=EDGE7[c++]});return (i,k)=>col[i+'-'+k]};
+
+/* 화면 전환 */
+const views=['book','collect','quiz','faces','edges'],inited={};
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'book';
+  views.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(!inited[v]){inited[v]=1;INIT[v]()}}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
+addEventListener('hashchange',route);
+
+const INIT={};
+
+/* 접어 보기 */
+INIT.book=()=>{
+  const V=Viewer($('#bk-view'));let cur=0,mode='plain';
+  $('#bk-cards').innerHTML=NETS.map((cs,i)=>`<button class="card" data-i="${i}" aria-pressed="false">${netSVG(cs,{s:20,p:4,label:(i+1)+'번 전개도'})}<b>${i+1}번</b><span>${TYPE[i]}</span></button>`).join('');
+  function show(keepT){const cs=NETS[cur],R=fold(cs);
+    $('#bk-title').innerHTML=`${cur+1}번 전개도 <span class="muted">${TYPE[cur]}</span>`;
+    document.querySelectorAll('#bk-cards .card').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+    V.load(cs,{face:mode==='face'?faceColors(cs,R):null,edge:mode==='edge'?edgeColors(cs,R):null,play:!keepT,t:keepT?1:0})}
+  $('#bk-cards').onclick=e=>{const b=e.target.closest('.card');if(b){cur=+b.dataset.i;show()}};
+  $('#bk-tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.c;
+    document.querySelectorAll('#bk-tg button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(true)};
+  show();
+};
+
+/* 11개 모으기 */
+INIT.collect=()=>{
+  const V=Viewer($('#cl-view')),N=6;let on=new Set(),found=store.get('cubenet-found',[]);
+  if(!Array.isArray(found))found=[];
+  const g=$('#cl-grid');
+  g.innerHTML=Array.from({length:N*N},(_,i)=>`<button data-c="${i%N},${i/N|0}" aria-label="${i/N|0}행 ${i%N}열"></button>`).join('');
+  const cells=()=>norm([...on].map(s=>s.split(',').map(Number)));
+  const msg=(t,c)=>{const m=$('#cl-msg');m.textContent=t;m.className='msg '+(c||'')};
+  function draw(){g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',on.has(b.dataset.c)));
+    const cs=on.size?cells():null;
+    if(cs&&cs.length===6&&fold(cs).conn)V.load(cs);else V.load(null,{empty:on.size<6?`6칸을 골라 이어 붙이면 여기서 접어 볼 수 있어요. (지금 ${on.size}칸)`:'칸끼리 변으로 붙어 있어야 접을 수 있어요.'})}
+  function board(nw){$('#cl-count').textContent=found.length;$('#cl-bar').style.width=found.length/11*100+'%';
+    $('#cl-found').innerHTML=NETS.map((cs,i)=>found.includes(i)?`<div class="slot got ${i===nw?'new':''}">${netSVG(cs,{s:12,p:2,label:(i+1)+'번'})}${i+1}번</div>`:`<div class="slot"><span class="q">?</span></div>`).join('')}
+  g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;
+    if(on.has(k))on.delete(k);else{if(on.size>=6){msg('6칸까지만 고를 수 있어요.','no');return}on.add(k)}msg('');draw()};
+  $('#cl-clear').onclick=()=>{on.clear();msg('');draw()};
+  $('#cl-reset').onclick=()=>{found=[];store.set('cubenet-found',found);board();msg('처음부터 다시 모아 봐요!')};
+  $('#cl-check').onclick=()=>{
+    if(on.size!==6){msg(`6칸을 골라야 해요. (지금 ${on.size}칸)`,'no');return}
+    const cs=cells(),R=fold(cs);
+    if(!R.conn){msg('칸끼리 변으로 꼭 붙어 있어야 해요.','no');return}
+    if(!R.ok){msg('아쉬워요! 접으면 빨간 면끼리 겹쳐서 정육면체가 안 돼요.','no');V.load(cs,{face:i=>R.bad.includes(i)?RED:null,play:true});return}
+    const n=netIndex(cs);V.load(cs,{play:true});
+    if(found.includes(n)){msg(`${n+1}번 전개도예요. 이미 찾았어요! 돌리거나 뒤집으면 같은 모양이에요.`,'');return}
+    found.push(n);store.set('cubenet-found',found);board(n);
+    msg(found.length===11?'🎉 11개를 모두 찾았어요! 정육면체 전개도 박사!':`새 전개도 발견! ${n+1}번 전개도 (${found.length}/11)`,'ok');
+  };
+  draw();board();
+};
+
+/* 퀴즈 */
+INIT.quiz=()=>{
+  const V=Viewer($('#qz-view')),HEX=allHex(),NON=HEX.filter(h=>!fold(h).ok);
+  let qs=[],qi=0,score=0,answered=false;
+  const msg=(t,c)=>{const m=$('#qz-msg');m.textContent=t;m.className='msg '+(c||'')};
+  function start(){qs=[];let prev='';
+    while(qs.length<10){const isNet=Math.random()<.5,base=isNet?NETS[Math.random()*11|0]:NON[Math.random()*NON.length|0],cs=orient(base,Math.random()*8|0);
+      if(canon(cs)===prev)continue;prev=canon(cs);qs.push(cs)}
+    qi=0;score=0;$('#qz-main').querySelector('.qshape').hidden=false;$('#qz-ans').hidden=false;show()}
+  function show(){answered=false;const cs=qs[qi];
+    $('#qz-prog').textContent=`${qi+1} / 10 · 맞힘 ${score}`;
+    $('#qz-shape').innerHTML=netSVG(cs,{s:48,label:'이 모양'});
+    $('#qz-ans').querySelectorAll('button').forEach(b=>b.disabled=false);
+    $('#qz-next').hidden=true;msg('');V.load(null,{empty:'답을 고르면 접어서 확인해 줘요.'})}
+  $('#qz-ans').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;
+    const cs=qs[qi],R=fold(cs),right=(b.dataset.a==='1')===R.ok;if(right)score++;
+    $('#qz-ans').querySelectorAll('button').forEach(x=>x.disabled=true);
+    $('#qz-prog').textContent=`${qi+1} / 10 · 맞힘 ${score}`;
+    msg((right?'⭕ 정답! ':'❌ 아쉬워요. ')+(R.ok?`전개도가 맞아요. (${netIndex(cs)+1}번 전개도와 같은 모양)`:'전개도가 아니에요. 접으면 빨간 면이 겹쳐요.'),right?'ok':'no');
+    V.load(cs,{face:i=>R.bad.includes(i)?RED:null,play:true});
+    const nx=$('#qz-next');nx.hidden=false;nx.textContent=qi===9?'결과 보기 ▶':'다음 문제 ▶';nx.focus()};
+  $('#qz-next').onclick=()=>{if(qi<9){qi++;show();return}
+    $('#qz-ans').hidden=true;$('#qz-next').hidden=true;$('#qz-prog').textContent='';
+    $('#qz-shape').innerHTML=`<div style="text-align:center"><p>10문제 중</p><div class="score">${score}개</div><p>${score>=9?'전개도 눈이 정말 밝아요!':score>=6?'잘했어요! 한 번 더 도전해 볼까요?':'괜찮아요, 접어 보기에서 11개를 다시 살펴봐요.'}</p><button class="go" id="qz-again">다시 하기</button></div>`;
+    msg('');$('#qz-again').onclick=start};
+  start();
+};
+
+/* 공통: 번호 칩 */
+function chips(host,key,onPick){let done=store.get(key,[]);if(!Array.isArray(done))done=[];let cur=0;
+  const draw=()=>{host.innerHTML=NETS.map((_,i)=>`<button class="chip ${done.includes(i)?'done':''}" data-i="${i}" aria-pressed="${i===cur}">${done.includes(i)?'✔':''}${i+1}</button>`).join('')+`<button class="chip" data-i="r">🎲</button>`};
+  host.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.i==='r'){const left=NETS.map((_,i)=>i).filter(i=>!done.includes(i)&&i!==cur);cur=left.length?left[Math.random()*left.length|0]:Math.random()*11|0}else cur=+b.dataset.i;draw();onPick(cur)};
+  draw();return {mark(i){if(!done.includes(i)){done.push(i);store.set(key,done)}draw()},get cur(){return cur}};
+}
+
+/* 마주 보는 면 */
+INIT.faces=()=>{
+  const V=Viewer($('#fc-view'));let cs,R,col=[],pen=0,wrong=[];
+  const PEN=[...FACE3,null];
+  $('#fc-pal').innerHTML=PEN.map((c,i)=>`<button data-p="${i}" aria-pressed="${i===0}" aria-label="${c?'색 '+(i+1):'지우개'}" style="background:${c||'var(--card)'}">${c?'':'🧽'}</button>`).join('');
+  $('#fc-pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;pen=+b.dataset.p;$('#fc-pal').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  const msg=(t,c)=>{const m=$('#fc-msg');m.textContent=t;m.className='msg '+(c||'')};
+  const draw=()=>{$('#fc-net').innerHTML=netSVG(cs,{s:60,tap:1,fill:i=>col[i],fcls:i=>wrong.includes(i)?'wrong':'',label:'색칠할 전개도'})};
+  function pick(i){cs=NETS[i];R=fold(cs);col=[];wrong=[];msg('');draw();V.load(null,{empty:'다 칠하고 확인을 누르면 접어서 보여 줘요.'})}
+  const C=chips($('#fc-chips'),'cubenet-faces',pick);
+  $('#fc-net').onclick=e=>{const r=e.target.closest('[data-f]');if(!r)return;col[+r.dataset.f]=PEN[pen];wrong=[];msg('');draw()};
+  $('#fc-clear').onclick=()=>{col=[];wrong=[];msg('');draw()};
+  $('#fc-tip').onclick=()=>msg('한 줄로 이어진 면에서는 한 칸 건너뛴 면끼리 마주 봐요. 바로 붙어 있는 면은 절대 마주 보지 않아요!');
+  $('#fc-check').onclick=()=>{
+    if(cs.some((_,i)=>!col[i])){msg('여섯 면을 모두 칠해 주세요.','no');return}
+    wrong=cs.map((_,i)=>i).filter(i=>col[i]!==col[opposite(R,i)]);
+    if(wrong.length){draw();msg('빨간 테두리 면은 마주 보는 면과 색이 달라요. 다시 생각해 봐요!','no');$('#fc-net').classList.add('shake');setTimeout(()=>$('#fc-net').classList.remove('shake'),400);return}
+    if(new Set(col).size<3){msg('마주 보는 쌍은 맞았어요! 그런데 세 쌍은 서로 다른 색으로 칠해야 해요.','no');return}
+    draw();msg('🎉 정답! 마주 보는 면끼리 모두 같은 색이에요.','ok');C.mark(C.cur);
+    V.load(cs,{face:i=>col[i],play:true})};
+  pick(0);
+};
+
+/* 만나는 모서리 */
+INIT.edges=()=>{
+  const V=Viewer($('#eg-view'));let cs,R,E,col={},n=0,sel=null,flash=null;
+  const msg=(t,c)=>{const m=$('#eg-msg');m.textContent=t;m.className='msg '+(c||'')};
+  const key=e=>e.i+'-'+e.k,find=s=>E.find(e=>key(e)===s);
+  const draw=()=>{$('#eg-net').innerHTML=netSVG(cs,{s:60,hit:1,edge:(i,k)=>col[i+'-'+k],ecls:(i,k)=>(sel===i+'-'+k?'sel':'')+(flash===i+'-'+k?' flash':''),label:'모서리를 고를 전개도'});
+    $('#eg-count').textContent=`찾은 짝 ${n} / 7`};
+  function pick(i){cs=NETS[i];R=fold(cs);E=edgePairs(cs,R);col={};n=0;sel=null;flash=null;msg('');draw();V.load(null,{empty:'7쌍을 모두 찾으면 접어서 보여 줘요.'})}
+  const C=chips($('#eg-chips'),'cubenet-edges',pick);
+  $('#eg-net').onclick=e=>{const h=e.target.closest('[data-e]');if(!h)return;const s=h.dataset.e;flash=null;
+    if(col[s]){msg('이미 짝을 찾은 모서리예요.');return}
+    if(!sel||sel===s){sel=sel===s?null:s;msg(sel?'이 모서리와 만나는 모서리를 눌러 보세요.':'');draw();return}
+    const a=find(sel);
+    if(key(a.mate)===s){col[sel]=col[s]=EDGE7[n];n++;sel=null;draw();
+      if(n===7){msg('🎉 7쌍을 모두 찾았어요! 같은 색끼리 붙는지 접어 보세요.','ok');C.mark(C.cur);V.load(cs,{edge:(i,k)=>col[i+'-'+k],play:true})}
+      else msg('딩동댕! 만나는 모서리예요.','ok')}
+    else{msg('그 모서리는 아니에요. 접는 모습을 떠올려 봐요!','no');$('#eg-net').classList.add('shake');setTimeout(()=>$('#eg-net').classList.remove('shake'),400)}};
+  $('#eg-tip').onclick=()=>{if(!sel){msg('먼저 모서리 하나를 눌러 주세요. 직각으로 꺾인 곳에서 붙어 있는 두 모서리는 서로 만나요.');return}
+    flash=key(find(sel).mate);draw();msg('반짝이는 모서리가 짝이에요!');setTimeout(()=>{flash=null;draw()},2200)};
+  $('#eg-clear').onclick=()=>pick(C.cur);
+  pick(0);
+};
+
+route();
+}
+</script>
+</body>
+</html>
