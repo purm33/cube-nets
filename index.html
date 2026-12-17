@@ -30,12 +30,15 @@ header .in{max-width:1240px;margin:auto}
 header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
 header p{margin:6px 0 14px;font-size:17px;opacity:.95}
 nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+header .sw{display:inline-block;margin-left:8px;padding:2px 12px;border-radius:999px;background:#ffffff33;color:#fff;text-decoration:none;font-family:Jua,sans-serif;font-size:16px;white-space:nowrap}
+header .sw:hover{background:#ffffff55}
+
 nav button{flex:none;background:#ffffff26;color:#fff;box-shadow:none;border-radius:14px 14px 0 0;padding:10px 16px}
 nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
 </style>
 <header><div class="in">
   <h1>정육면체 전개도 11가지</h1>
-  <p>돌리거나 뒤집어서 겹쳐지는 모양은 하나로 세면, 정육면체 전개도는 모두 <b>11가지</b>예요.</p>
+  <p>돌리거나 뒤집어서 겹쳐지는 모양은 하나로 세면, 정육면체 전개도는 모두 <b>11가지</b>예요. <a class="sw" href="cuboid/">직육면체 전개도 보러 가기 ▶</a></p>
   <nav id="tabs">
     <button data-v="book">📖 접어 보기</button>
     <button data-v="collect">🧩 11개 모으기</button>
