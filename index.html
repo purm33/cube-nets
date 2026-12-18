@@ -324,7 +324,6 @@ function canonC(cs){let b=null;for(const f of T8){const s=cstr(norm(cs.map(c=>f(
 
 const SETS={
   a:{D:[3,2,1],name:'세 길이가 모두 다른 직육면체',dims:'가로 3 · 세로 2 · 높이 1'},
-  b:{D:[2,2,3],name:'밑면이 정사각형인 직육면체',dims:'가로 2 · 세로 2 · 높이 3'},
   c:{D:[1,1,1],name:'정육면체',dims:'모든 모서리 1'}};
 const getSet=k=>SETS[k].list||(SETS[k].list=makeSet(SETS[k].D));
 /* 정육면체: 원래 앱과 같은 모양·번호 */
@@ -441,7 +440,7 @@ const INIT={};
 /* ---------- 접어 보기 ---------- */
 INIT.book=()=>{
   const V=Viewer($('#bk-view'));let sk=SH.set,cur=0,mode='plain';
-  const subs=shape==='cube'?[]:['a','b'];$('#bk-shape').hidden=!subs.length;
+  const subs=[];$('#bk-shape').hidden=!subs.length;
   $('#bk-shape').innerHTML=subs.map(k=>{const s=SETS[k];return `<button data-k="${k}" aria-pressed="${k===sk}">${s.name} <small>${s.dims}</small></button>`}).join('');
   function drawSet(){const L=getSet(sk),S=SETS[sk],cnt=Array(11).fill(0);L.forEach(n=>cnt[n.cube]++);
     const isC=sk==='c';
